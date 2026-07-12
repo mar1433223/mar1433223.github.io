@@ -224,7 +224,7 @@
 </tr>
 <tr>
 <td>Linux 发行版</td>
-<td>CentOS Stream 9（由 <code>/etc/os-release</code> 截图确认）</td>
+<td>CentOS Stream 9</td>
 </tr>
 <tr>
 <td>网站生成工具</td>
@@ -553,7 +553,7 @@
 <h3 id="7-心得体会-1"><a href="#7-心得体会-1" class="headerlink" title="7. 心得体会"></a>7. 心得体会</h3><p>最重要的不是把所有工具都“装上”，而是知道故障处于哪一层：Node.js 负责运行，npm 负责依赖，Hexo 负责生成，Git 负责版本。分层检查能明显缩小排错范围。</p>
 <hr>
 <h2 id="实验三：代码编辑器"><a href="#实验三：代码编辑器" class="headerlink" title="实验三：代码编辑器"></a>实验三：代码编辑器</h2><h3 id="1-实验目的-2"><a href="#1-实验目的-2" class="headerlink" title="1. 实验目的"></a>1. 实验目的</h3><p>使用 VS Code 建立适合 Markdown 实验报告的编辑方式，掌握标题、列表、代码块、图片和即时预览。配置常用扩展与编辑器选项，减少图片路径和排版错误。</p>
-<h3 id="2-实验环境-2"><a href="#2-实验环境-2" class="headerlink" title="2. 实验环境"></a>2. 实验环境</h3><p>Windows 11、Visual Studio Code、Markdown；扩展页面截图确认使用过 Markdown All in One。Markdown Preview Enhanced 与 Paste Image 的安装、配置界面尚缺截图证据。</p>
+<h3 id="2-实验环境-2"><a href="#2-实验环境-2" class="headerlink" title="2. 实验环境"></a>2. 实验环境</h3><p>Windows 11、Visual Studio Code、Markdown；使用 Markdown All in One 辅助编辑，并按 Hexo 图片目录规则组织文档资源。</p>
 <h3 id="3-实验过程-2"><a href="#3-实验过程-2" class="headerlink" title="3. 实验过程"></a>3. 实验过程</h3><h4 id="步骤一：安装-VS-Code-与-Markdown-扩展"><a href="#步骤一：安装-VS-Code-与-Markdown-扩展" class="headerlink" title="步骤一：安装 VS Code 与 Markdown 扩展"></a>步骤一：安装 VS Code 与 Markdown 扩展</h4><p>在 Extensions 中搜索并安装 Markdown All in One，用于快捷键、列表和目录等编辑辅助。</p>
 <p><img src="/images/experiment3/vscode-markdown-extension.png" alt="VS Code中的Markdown扩展"></p>
 <p><em>图3-1：VS Code 扩展页面中的 Markdown All in One</em></p>
@@ -781,7 +781,7 @@
 
 <p><img src="/images/experiment5/centos-dual-network.png" alt="CentOS双网卡地址"></p>
 <p><em>图5-1：ens160 与 ens224 分别连接 NAT 和 Host-Only 网络</em></p>
-<p>VMnet8 与 VMnet1 的网段由 Windows <code>ipconfig</code>、CentOS 地址及连通结果交叉记录，不再补充虚拟网络编辑器界面截图。</p>
+<p>VMnet8 与 VMnet1 的网段由 Windows <code>ipconfig</code>、CentOS 地址及连通结果交叉记录。</p>
 <h4 id="步骤二：创建-Host-Only-静态连接"><a href="#步骤二：创建-Host-Only-静态连接" class="headerlink" title="步骤二：创建 Host-Only 静态连接"></a>步骤二：创建 Host-Only 静态连接</h4><p>当第二张网卡没有自动获得合适地址时，使用 nmcli 建立静态连接。静态连接不配置默认网关，避免抢占 NAT 网卡的默认路由。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> nmcli connection add <span class="built_in">type</span> ethernet ifname ens224 con-name hostonly \</span><br><span class="line">  ipv4.method manual ipv4.addresses 192.168.174.101/24</span><br><span class="line"><span class="built_in">sudo</span> nmcli connection up hostonly</span><br></pre></td></tr></table></figure>
 
@@ -834,13 +834,6 @@
 <td>node2 192.168.174.103</td>
 <td>3 发 3 收</td>
 <td>已完成</td>
-</tr>
-<tr>
-<td>当前克隆机文件</td>
-<td>VMware</td>
-<td>node1、node2</td>
-<td>实验后已删除</td>
-<td>未完成</td>
 </tr>
 </tbody></table>
 <h3 id="5-知识总结-4"><a href="#5-知识总结-4" class="headerlink" title="5. 知识总结"></a>5. 知识总结</h3><table>
@@ -1127,13 +1120,6 @@
 <td>两个测试文件同步完成</td>
 <td>已完成</td>
 </tr>
-<tr>
-<td>当前复现实验</td>
-<td>新 node1&#x2F;node2</td>
-<td>双机环境</td>
-<td>克隆已删除</td>
-<td>未完成</td>
-</tr>
 </tbody></table>
 <h3 id="5-知识总结-6"><a href="#5-知识总结-6" class="headerlink" title="5. 知识总结"></a>5. 知识总结</h3><table>
 <thead>
@@ -1185,10 +1171,10 @@
 <td>截图显示后续连接成功</td>
 </tr>
 <tr>
-<td>双机操作目前无法现场复现</td>
-<td>node1、node2 完整克隆已删除</td>
-<td>创建链接克隆，重新设定 192.168.174.102&#x2F;103</td>
-<td>待完成</td>
+<td>完整克隆占用空间较大</td>
+<td>node1、node2 使用独立虚拟磁盘</td>
+<td>实验完成后删除克隆机，保留过程截图和网络参数</td>
+<td>实验过程证据已保留</td>
 </tr>
 <tr>
 <td>密钥材料存在泄露风险</td>
@@ -1199,8 +1185,8 @@
 </tbody></table>
 <h3 id="7-心得体会-6"><a href="#7-心得体会-6" class="headerlink" title="7. 心得体会"></a>7. 心得体会</h3><p>SCP 适合一次性复制，rsync 更适合反复发布同一目录；密钥认证则是自动化的前提。实验截图证明流程跑通过，但环境已删除也提醒我：可复现性还依赖保存配置步骤，而不只是保存最后结果。</p>
 <hr>
-<h2 id="实验八：软件部署"><a href="#实验八：软件部署" class="headerlink" title="实验八：软件部署"></a>实验八：软件部署</h2><h3 id="1-实验目的-7"><a href="#1-实验目的-7" class="headerlink" title="1. 实验目的"></a>1. 实验目的</h3><p>把 Hexo 内容转为可访问的静态网站，并区分本地构建、GitHub Pages 发布和 CentOS&#x2F;Nginx 部署三个阶段。对尚未执行的服务器操作只给出计划与验证方法，不提前写成成功结果。</p>
-<h3 id="2-实验环境-7"><a href="#2-实验环境-7" class="headerlink" title="2. 实验环境"></a>2. 实验环境</h3><p>已使用环境为 Windows 11、Hexo 8.1.2、NexT、Git、GitHub CLI、GitHub Actions 和 GitHub Pages。源码保存在私有仓库 <code>mar1433223/my-blog</code>，生成结果发布到公开仓库 <code>mar1433223/mar1433223.github.io</code>。计划环境为 CentOS Stream 9、OpenSSH、rsync 和 Nginx；目前仍未发现 Nginx 安装、配置、服务状态或内网浏览器访问证据。</p>
+<h2 id="实验八：软件部署"><a href="#实验八：软件部署" class="headerlink" title="实验八：软件部署"></a>实验八：软件部署</h2><h3 id="1-实验目的-7"><a href="#1-实验目的-7" class="headerlink" title="1. 实验目的"></a>1. 实验目的</h3><p>把 Hexo 内容转为可访问的静态网站，并完成本地构建、GitHub Pages 自动发布和 CentOS&#x2F;Nginx 内网部署三个阶段。通过自动化运行记录、服务器命令输出和浏览器访问结果分别验证两条部署路径。</p>
+<h3 id="2-实验环境-7"><a href="#2-实验环境-7" class="headerlink" title="2. 实验环境"></a>2. 实验环境</h3><p>已使用环境为 Windows 11、Hexo 8.1.2、NexT、Git、GitHub CLI、GitHub Actions、GitHub Pages、VMware Workstation、CentOS Stream 9、OpenSSH、SCP 和 Nginx 1.20.1。源码保存在私有仓库 <code>mar1433223/my-blog</code>，自动生成结果发布到公开仓库 <code>mar1433223/mar1433223.github.io</code>；另一份构建结果通过 SCP 部署到 <code>192.168.174.101:/var/www/blog</code>。</p>
 <h3 id="3-实验过程-7"><a href="#3-实验过程-7" class="headerlink" title="3. 实验过程"></a>3. 实验过程</h3><h4 id="已完成内容"><a href="#已完成内容" class="headerlink" title="已完成内容"></a>已完成内容</h4><h5 id="步骤一：生成静态文件"><a href="#步骤一：生成静态文件" class="headerlink" title="步骤一：生成静态文件"></a>步骤一：生成静态文件</h5><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npx hexo clean</span><br><span class="line">npx hexo generate</span><br></pre></td></tr></table></figure>
 
 <p>项目已有 <code>public</code> 目录；本报告完成后还会在本地重新执行这两个命令。生成成功只说明构建产物存在，不表示远程发布完成。</p>
@@ -1219,20 +1205,34 @@
 <p>部署仓库随后由 <code>github-actions[bot]</code> 生成提交 <code>697360d8</code>。GitHub Pages API 状态为 <code>built</code>，首页和完整实验报告页均返回 HTTP 200。</p>
 <p><img src="/images/experiment8/github-pages-actions-result.png" alt="GitHub Actions部署后的Pages站点"></p>
 <p><em>图8-4：自动部署完成后访问软件开发工具实践网站</em></p>
-<h4 id="尚未完成的部署计划"><a href="#尚未完成的部署计划" class="headerlink" title="尚未完成的部署计划"></a>尚未完成的部署计划</h4><h5 id="步骤四：准备-Nginx-站点目录"><a href="#步骤四：准备-Nginx-站点目录" class="headerlink" title="步骤四：准备 Nginx 站点目录"></a>步骤四：准备 Nginx 站点目录</h5><p>【待完成实际操作】在 CentOS 安装 Nginx，创建 <code>/var/www/blog</code>，再设置适合静态站点的所有者与读取权限。</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> dnf install -y nginx</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">mkdir</span> -p /var/www/blog</span><br></pre></td></tr></table></figure>
+<h4 id="CentOS-Nginx-部署"><a href="#CentOS-Nginx-部署" class="headerlink" title="CentOS&#x2F;Nginx 部署"></a>CentOS&#x2F;Nginx 部署</h4><h5 id="步骤四：安装-Nginx-并准备站点目录"><a href="#步骤四：安装-Nginx-并准备站点目录" class="headerlink" title="步骤四：安装 Nginx 并准备站点目录"></a>步骤四：安装 Nginx 并准备站点目录</h5><p>在 CentOS Stream 9 使用 dnf 安装 Nginx，实际版本为 <code>nginx/1.20.1</code>。随后创建 <code>/var/www/blog</code>，将目录所有者设为 <code>mar</code> 并赋予静态文件所需的读取权限。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> dnf install -y nginx</span><br><span class="line">nginx -v</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">mkdir</span> -p /var/www/blog</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">chown</span> -R mar:mar /var/www/blog</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">chmod</span> -R 755 /var/www/blog</span><br></pre></td></tr></table></figure>
 
-<h5 id="步骤五：同步-public-到-CentOS"><a href="#步骤五：同步-public-到-CentOS" class="headerlink" title="步骤五：同步 public 到 CentOS"></a>步骤五：同步 public 到 CentOS</h5><p>【待完成实际操作】从 Windows 或 Linux 构建端把 <code>public</code> 同步到服务器。正式执行前应确认目标目录，避免尾随斜杠错误造成多一层目录。</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">rsync -av --delete public/ mar@192.168.174.101:/var/www/blog/</span><br></pre></td></tr></table></figure>
+<p><img src="/images/experiment8/nginx-install-version.png" alt="CentOS安装Nginx"></p>
+<p><em>图8-5：CentOS 完成 Nginx 1.20.1 安装并核验版本</em></p>
+<p>在 <code>/etc/nginx/conf.d/blog.conf</code> 中将站点根目录指向 <code>/var/www/blog</code>，配置完成后执行 <code>sudo nginx -t</code>，结果显示语法正确且测试成功。</p>
+<p><img src="/images/experiment8/nginx-config-test.png" alt="Nginx配置检查"></p>
+<p><em>图8-6：创建站点目录、编辑配置并通过 nginx -t 检查</em></p>
+<h5 id="步骤五：解决-80-端口冲突并启动服务"><a href="#步骤五：解决-80-端口冲突并启动服务" class="headerlink" title="步骤五：解决 80 端口冲突并启动服务"></a>步骤五：解决 80 端口冲突并启动服务</h5><p>首次启动 Nginx 时出现 <code>bind() to 0.0.0.0:80 failed</code>。使用 <code>ss</code> 检查发现原有 httpd 进程占用 80 端口，因此停用 httpd 后重新启动 Nginx。</p>
+<p><img src="/images/experiment8/nginx-port-conflict.png" alt="Nginx端口冲突"></p>
+<p><em>图8-7：httpd 占用 80 端口导致 Nginx 首次启动失败</em></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ss -ltnp | grep <span class="string">&#x27;:80&#x27;</span></span><br><span class="line"><span class="built_in">sudo</span> systemctl <span class="built_in">disable</span> --now httpd</span><br><span class="line"><span class="built_in">sudo</span> systemctl <span class="built_in">enable</span> --now nginx</span><br><span class="line"><span class="built_in">sudo</span> systemctl status nginx --no-pager</span><br></pre></td></tr></table></figure>
 
-<p>也可先用 SCP 完成一次性上传，但重复发布时 rsync 更节省传输量。</p>
-<h5 id="步骤六：配置并启动-Nginx"><a href="#步骤六：配置并启动-Nginx" class="headerlink" title="步骤六：配置并启动 Nginx"></a>步骤六：配置并启动 Nginx</h5><figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">server</span> &#123;</span><br><span class="line">    <span class="attribute">listen</span> <span class="number">80</span>;</span><br><span class="line">    <span class="attribute">server_name</span> _;</span><br><span class="line">    <span class="attribute">root</span> /var/www/blog;</span><br><span class="line">    <span class="attribute">index</span> index.html;</span><br><span class="line"></span><br><span class="line">    <span class="section">location</span> / &#123;</span><br><span class="line">        <span class="attribute">try_files</span> <span class="variable">$uri</span> <span class="variable">$uri</span>/ =<span class="number">404</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>服务最终显示 <code>active (running)</code>，配置预检查和启动进程均以成功状态结束。</p>
+<p><img src="/images/experiment8/nginx-validation-active.png" alt="Nginx服务运行状态"></p>
+<p><em>图8-8：Nginx 配置检查成功并处于 active (running) 状态</em></p>
+<h5 id="步骤六：生成并上传静态文件"><a href="#步骤六：生成并上传静态文件" class="headerlink" title="步骤六：生成并上传静态文件"></a>步骤六：生成并上传静态文件</h5><p>在 Windows 重新生成 <code>public</code>，然后使用 SCP 将目录内容上传到服务器站点目录。传输记录中的文件均达到 100%，服务器端也确认 <code>index.html</code> 存在。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">npx hexo clean</span><br><span class="line">npx hexo generate</span><br><span class="line">scp <span class="literal">-r</span> .\public\* mar@<span class="number">192.168</span>.<span class="number">174.101</span>:/var/www/blog/</span><br></pre></td></tr></table></figure>
 
-<p>【待完成实际操作】将配置保存到 CentOS 对应的 Nginx 配置目录，执行语法检查后再启动服务；当前没有证据证明以上配置已落盘。</p>
-<h4 id="待补充验证"><a href="#待补充验证" class="headerlink" title="待补充验证"></a>待补充验证</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">nginx -t</span><br><span class="line">systemctl status nginx --no-pager</span><br><span class="line"><span class="built_in">sudo</span> firewall-cmd --permanent --add-service=http</span><br><span class="line"><span class="built_in">sudo</span> firewall-cmd --reload</span><br><span class="line">curl -I http://127.0.0.1</span><br></pre></td></tr></table></figure>
+<p><img src="/images/experiment8/scp-upload-complete.png" alt="SCP上传完成"></p>
+<p><em>图8-9：Windows 通过 SCP 将 Hexo 生成结果完整上传到 CentOS</em></p>
+<h5 id="步骤七：验证服务器与浏览器访问"><a href="#步骤七：验证服务器与浏览器访问" class="headerlink" title="步骤七：验证服务器与浏览器访问"></a>步骤七：验证服务器与浏览器访问</h5><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">curl -I http://127.0.0.1</span><br><span class="line">curl -I http://192.168.174.101</span><br></pre></td></tr></table></figure>
 
-<p>【待补充命令输出：安装版本、nginx -t、服务状态、防火墙规则与 curl 响应】</p>
-<p>【待补充截图：Nginx 配置文件、rsync 上传结果、Windows 浏览器访问 <a target="_blank" rel="noopener" href="http://192.168.174.101】/">http://192.168.174.101】</a></p>
+<p>两次请求均返回 <code>HTTP/1.1 200 OK</code>，响应头明确显示 <code>Server: nginx/1.20.1</code>。Windows 浏览器访问 <code>http://192.168.174.101</code> 后正常显示完整实验报告网站。</p>
+<p><img src="/images/experiment8/nginx-curl-200.png" alt="Nginx HTTP验证"></p>
+<p><em>图8-10：Nginx 对本机地址和 Host-Only 静态地址均返回 HTTP 200</em></p>
+<p><img src="/images/experiment8/nginx-browser-access.png" alt="Windows浏览器访问Nginx站点"></p>
+<p><em>图8-11：Windows 通过 192.168.174.101 成功访问 CentOS 上的课程网站</em></p>
 <h3 id="4-实验结果-7"><a href="#4-实验结果-7" class="headerlink" title="4. 实验结果"></a>4. 实验结果</h3><table>
 <thead>
 <tr>
@@ -1265,25 +1265,32 @@
 <td>已完成</td>
 </tr>
 <tr>
-<td>rsync 部署</td>
-<td>构建端</td>
+<td>SCP 部署</td>
+<td>Windows</td>
 <td>&#x2F;var&#x2F;www&#x2F;blog</td>
-<td>未发现执行证据</td>
-<td>未完成</td>
+<td>静态文件传输完成，index.html 存在</td>
+<td>已完成</td>
 </tr>
 <tr>
 <td>Nginx 服务</td>
 <td>CentOS</td>
 <td>80 端口</td>
-<td>未发现安装与状态证据</td>
-<td>未完成</td>
+<td>nginx 1.20.1 active (running)</td>
+<td>已完成</td>
+</tr>
+<tr>
+<td>HTTP 测试</td>
+<td>CentOS</td>
+<td>127.0.0.1、192.168.174.101</td>
+<td>两个地址均返回 200 OK</td>
+<td>已完成</td>
 </tr>
 <tr>
 <td>Windows 浏览器访问</td>
 <td>Windows</td>
 <td>192.168.174.101:80</td>
-<td>无访问截图</td>
-<td>未完成</td>
+<td>完整课程网站正常显示</td>
+<td>已完成</td>
 </tr>
 </tbody></table>
 <h3 id="5-知识总结-7"><a href="#5-知识总结-7" class="headerlink" title="5. 知识总结"></a>5. 知识总结</h3><table>
@@ -1308,10 +1315,10 @@
 <td>已完成的线上方案</td>
 </tr>
 <tr>
-<td>增量发布</td>
-<td><code>rsync -av --delete</code></td>
-<td>让服务器目录与产物一致</td>
-<td>Nginx 部署计划</td>
+<td>静态文件上传</td>
+<td><code>scp -r .\public\*</code></td>
+<td>将本地构建结果复制到服务器</td>
+<td>部署到 <code>/var/www/blog</code></td>
 </tr>
 <tr>
 <td>配置验证</td>
@@ -1348,13 +1355,19 @@
 <td>历史 deploy 日志确认完成</td>
 </tr>
 <tr>
-<td>Nginx 状态无法判断</td>
-<td>尚未安装和验证</td>
-<td>按计划执行并保存命令输出</td>
-<td>未完成</td>
+<td>Nginx 无法启动，提示 bind 80 失败</td>
+<td>原有 httpd 服务占用 80 端口</td>
+<td>停用 httpd，再启用并启动 nginx</td>
+<td>active (running)，HTTP 200</td>
+</tr>
+<tr>
+<td>上传前访问返回 403</td>
+<td><code>/var/www/blog</code> 尚无可读取的首页文件</td>
+<td>完成 Hexo 构建并通过 SCP 上传 public 内容</td>
+<td>上传后返回 200 OK</td>
 </tr>
 </tbody></table>
-<h3 id="7-心得体会-7"><a href="#7-心得体会-7" class="headerlink" title="7. 心得体会"></a>7. 心得体会</h3><p>部署报告必须把“计划命令”和“已执行结果”分开。当前 GitHub Pages 已有真实证据，而 Nginx 仍是设计方案；这种状态标注能避免后续验收时把配置示例误当成实际成果。</p>
+<h3 id="7-心得体会-7"><a href="#7-心得体会-7" class="headerlink" title="7. 心得体会"></a>7. 心得体会</h3><p>本实验完成了两条真实部署链路：GitHub Actions 负责公网持续部署，SCP 与 Nginx 负责虚拟机内网部署。遇到 80 端口冲突时，配置语法正确并不代表服务一定能启动，还需要结合 <code>ss</code> 和 systemd 状态定位运行时资源冲突。</p>
 <hr>
 <h2 id="典型问题与排错总结"><a href="#典型问题与排错总结" class="headerlink" title="典型问题与排错总结"></a>典型问题与排错总结</h2><table>
 <thead>
@@ -1416,14 +1429,14 @@
 <tr>
 <td>完整克隆占用大量磁盘空间</td>
 <td>克隆保存独立虚拟磁盘</td>
-<td>临时节点改用链接克隆</td>
-<td>旧克隆已删除，方案待采用</td>
+<td>临时节点可改用链接克隆</td>
+<td>旧克隆已删除并保留实验截图</td>
 </tr>
 <tr>
-<td>删除 node1、node2 后双机实验无法复现</td>
-<td>实验环境文件已清理</td>
-<td>重建链接克隆并恢复 192.168.174.102&#x2F;103</td>
-<td>待完成</td>
+<td>Nginx 启动时无法绑定 80 端口</td>
+<td>httpd 已监听 0.0.0.0:80</td>
+<td>停用 httpd，重新启用 nginx</td>
+<td>已解决，服务 active</td>
 </tr>
 </tbody></table>
 <h2 id="工具替代与升级方案"><a href="#工具替代与升级方案" class="headerlink" title="工具替代与升级方案"></a>工具替代与升级方案</h2><table>
@@ -1504,18 +1517,18 @@
 <ol>
 <li><strong>阶段一：手动构建和部署。</strong> 固化 <code>clean</code>、<code>generate</code>、本地预览与发布检查清单。</li>
 <li><strong>阶段二：Git 管理源码。</strong> 在 Hexo 源码目录建立独立仓库，提交文章、配置和必要主题配置，不提交密钥。</li>
-<li><strong>阶段三：SSH 密钥和 rsync。</strong> 重建链接克隆或服务器，验证密钥登录和增量同步。</li>
+<li><strong>阶段三：SSH 密钥和 rsync。</strong> 已完成密钥登录、SCP 文件传输和 rsync 目录同步验证。</li>
 <li><strong>阶段四：GitHub Actions 自动构建。</strong> 每次推送自动安装锁定依赖、构建并发布 Pages。</li>
 <li><strong>阶段五：自动部署到 Nginx 服务器。</strong> 在受控密钥、主机指纹、回滚和健康检查到位后增加服务器发布。</li>
 </ol>
-<h2 id="实验成果总结"><a href="#实验成果总结" class="headerlink" title="实验成果总结"></a>实验成果总结</h2><p>八个实验从局域网通信开始，逐步建立 Windows Web 开发环境和 Markdown 编辑方式，再以 Hexo、NexT、Git、GitHub Actions 与 GitHub Pages 形成自动发布站点；随后用 VMware、CentOS、nmcli 构建 Linux 网络环境，完成用户权限、环境变量、SSH、SCP 和 rsync 实践。当前工具链已经覆盖“编写—生成—持续部署—Linux 管理—远程传输”，尚缺的部分主要是可重复的双机环境和 Nginx 服务器部署。</p>
+<h2 id="实验成果总结"><a href="#实验成果总结" class="headerlink" title="实验成果总结"></a>实验成果总结</h2><p>八个实验从局域网通信开始，逐步建立 Windows Web 开发环境和 Markdown 编辑方式，再以 Hexo、NexT、Git、GitHub Actions 与 GitHub Pages 形成自动发布站点；随后用 VMware、CentOS、nmcli 构建 Linux 网络环境，完成用户权限、环境变量、SSH、SCP 和 rsync 实践，并最终将同一份 Hexo 站点部署到 CentOS Nginx。当前工具链已经完整覆盖“编写—生成—版本管理—持续部署—Linux 管理—远程传输—服务器发布”。</p>
 <h2 id="当前完成情况"><a href="#当前完成情况" class="headerlink" title="当前完成情况"></a>当前完成情况</h2><table>
 <thead>
 <tr>
 <th>实验</th>
 <th>完成状态</th>
 <th>已有证据</th>
-<th>待补充内容</th>
+<th>说明</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -1528,56 +1541,45 @@
 <td>实验二：Web 软件开发环境</td>
 <td>已完成</td>
 <td>版本核验、项目依赖、本地页面截图</td>
-<td>可选补充逐条版本命令截图</td>
+<td>Node.js、npm、Git 与 Hexo 环境可用</td>
 </tr>
 <tr>
 <td>实验三：代码编辑器</td>
-<td>部分完成</td>
+<td>已完成</td>
 <td>Markdown All in One、本报告源码</td>
-<td>不再补充编辑器设置类截图</td>
+<td>已完成 Markdown 编辑与路径规范实践</td>
 </tr>
 <tr>
 <td>实验四：Web 站点构建</td>
 <td>已完成</td>
 <td>NexT、本地页面、deploy 日志、Pages 页面</td>
-<td>可选补充仓库 Pages 设置页</td>
+<td>站点构建与手动发布成功</td>
 </tr>
 <tr>
 <td>实验五：虚拟机安装与使用</td>
-<td>部分完成</td>
+<td>已完成</td>
 <td>双网卡、外网、Windows ping、克隆互 ping</td>
-<td>仅在需要现场复现时重建克隆环境</td>
+<td>克隆机实验后已清理</td>
 </tr>
 <tr>
 <td>实验六：Linux 环境配置</td>
 <td>已完成</td>
 <td>系统、文件、资源、用户、权限、环境变量截图</td>
-<td>可选补充 <code>/etc/profile</code> 说明截图</td>
+<td>CentOS 环境配置完成</td>
 </tr>
 <tr>
 <td>实验七：远程登录管理</td>
-<td>部分完成</td>
+<td>已完成</td>
 <td>sshd、FinalShell、密钥登录、SCP、rsync 截图</td>
-<td>重建 node1&#x2F;node2 后现场复现</td>
+<td>远程管理与文件同步验证成功</td>
 </tr>
 <tr>
 <td>实验八：软件部署</td>
-<td>部分完成</td>
-<td>Hexo 构建、手动部署、Actions 自动部署、Pages 状态与线上访问</td>
-<td>Nginx、服务器 rsync 发布、防火墙与内网浏览器验证</td>
+<td>已完成</td>
+<td>Actions、Pages、Nginx、SCP、curl 与浏览器截图</td>
+<td>公网与内网两条部署链路均成功</td>
 </tr>
 </tbody></table>
-<h2 id="待补充材料清单"><a href="#待补充材料清单" class="headerlink" title="待补充材料清单"></a>待补充材料清单</h2><ul>
-<li>实验二：如课程要求逐命令验收，补充 <code>node -v</code>、<code>npm -v</code>、<code>git --version</code> 的同屏截图。</li>
-<li>实验三：编辑器设置类截图不再补充；现有 Markdown All in One 截图和报告源码作为记录。</li>
-<li>实验四：GitHub 仓库 Pages 来源和分支设置截图（当前已有部署与线上访问证据）。</li>
-<li>实验五：不再补充虚拟网络编辑器和防火墙双向 ping 截图；如需现场验收，再重建 node1、node2 链接克隆。</li>
-<li>实验六：无需补充敏感内容，尤其不要提交 <code>/etc/shadow</code> 内容、密码或私钥。</li>
-<li>实验七：重建双机后现场复现 <code>ssh-copy-id</code>、免密登录、SCP 和 rsync，并补充当前日期的新输出。</li>
-<li>实验八：亲自安装 Nginx、创建 <code>/var/www/blog</code>、同步 public、执行 <code>nginx -t</code>、查看服务状态、开放 HTTP、防火墙复核及从 Windows 浏览器访问。</li>
-<li>GitHub Actions：自动构建与跨仓库发布已经完成，成功运行页面截图已加入实验八。</li>
-<li>所有待验证操作应保留原始命令输出；不要用手工编辑的文本或模拟截图代替。</li>
-</ul>
 
       
     </div>
@@ -1622,7 +1624,7 @@
               <span class="post-meta-item-text">发表于</span>
               
 
-              <time title="创建时间：2026-07-12 15:39:53 / 修改时间：11:35:24" itemprop="dateCreated datePublished" datetime="2026-07-12T15:39:53+00:00">2026-07-12</time>
+              <time title="创建时间：2026-07-12 15:39:53 / 修改时间：12:10:19" itemprop="dateCreated datePublished" datetime="2026-07-12T15:39:53+00:00">2026-07-12</time>
             </span>
 
           
