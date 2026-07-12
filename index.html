@@ -1200,7 +1200,7 @@
 <h3 id="7-心得体会-6"><a href="#7-心得体会-6" class="headerlink" title="7. 心得体会"></a>7. 心得体会</h3><p>SCP 适合一次性复制，rsync 更适合反复发布同一目录；密钥认证则是自动化的前提。实验截图证明流程跑通过，但环境已删除也提醒我：可复现性还依赖保存配置步骤，而不只是保存最后结果。</p>
 <hr>
 <h2 id="实验八：软件部署"><a href="#实验八：软件部署" class="headerlink" title="实验八：软件部署"></a>实验八：软件部署</h2><h3 id="1-实验目的-7"><a href="#1-实验目的-7" class="headerlink" title="1. 实验目的"></a>1. 实验目的</h3><p>把 Hexo 内容转为可访问的静态网站，并区分本地构建、GitHub Pages 发布和 CentOS&#x2F;Nginx 部署三个阶段。对尚未执行的服务器操作只给出计划与验证方法，不提前写成成功结果。</p>
-<h3 id="2-实验环境-7"><a href="#2-实验环境-7" class="headerlink" title="2. 实验环境"></a>2. 实验环境</h3><p>已使用环境为 Windows 11、Hexo 8.1.2、NexT、Git、hexo-deployer-git、GitHub Pages。计划环境为 CentOS Stream 9、OpenSSH、rsync 和 Nginx；项目中未发现 GitHub Actions 工作流或 Nginx 安装、配置、服务状态、浏览器访问证据。</p>
+<h3 id="2-实验环境-7"><a href="#2-实验环境-7" class="headerlink" title="2. 实验环境"></a>2. 实验环境</h3><p>已使用环境为 Windows 11、Hexo 8.1.2、NexT、Git、GitHub CLI、GitHub Actions 和 GitHub Pages。源码保存在私有仓库 <code>mar1433223/my-blog</code>，生成结果发布到公开仓库 <code>mar1433223/mar1433223.github.io</code>。计划环境为 CentOS Stream 9、OpenSSH、rsync 和 Nginx；目前仍未发现 Nginx 安装、配置、服务状态或内网浏览器访问证据。</p>
 <h3 id="3-实验过程-7"><a href="#3-实验过程-7" class="headerlink" title="3. 实验过程"></a>3. 实验过程</h3><h4 id="已完成内容"><a href="#已完成内容" class="headerlink" title="已完成内容"></a>已完成内容</h4><h5 id="步骤一：生成静态文件"><a href="#步骤一：生成静态文件" class="headerlink" title="步骤一：生成静态文件"></a>步骤一：生成静态文件</h5><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npx hexo clean</span><br><span class="line">npx hexo generate</span><br></pre></td></tr></table></figure>
 
 <p>项目已有 <code>public</code> 目录；本报告完成后还会在本地重新执行这两个命令。生成成功只说明构建产物存在，不表示远程发布完成。</p>
@@ -1210,17 +1210,25 @@
 <p><img src="/images/experiment8/github-pages-result.png" alt="GitHub Pages发布结果"></p>
 <p><em>图8-2：历史 GitHub Pages 访问结果</em></p>
 <p>本次整理未执行 <code>hexo deploy</code>，也未改动远程仓库。</p>
-<h4 id="尚未完成的部署计划"><a href="#尚未完成的部署计划" class="headerlink" title="尚未完成的部署计划"></a>尚未完成的部署计划</h4><h5 id="步骤三：准备-Nginx-站点目录"><a href="#步骤三：准备-Nginx-站点目录" class="headerlink" title="步骤三：准备 Nginx 站点目录"></a>步骤三：准备 Nginx 站点目录</h5><p>【待完成实际操作】在 CentOS 安装 Nginx，创建 <code>/var/www/blog</code>，再设置适合静态站点的所有者与读取权限。</p>
+<h5 id="步骤三：配置-GitHub-Actions-自动部署"><a href="#步骤三：配置-GitHub-Actions-自动部署" class="headerlink" title="步骤三：配置 GitHub Actions 自动部署"></a>步骤三：配置 GitHub Actions 自动部署</h5><p>在私有源码仓库中创建 <code>.github/workflows/deploy.yml</code>。工作流在 <code>main</code> 分支收到推送时自动检出源码与 NexT 子模块，安装 Node.js 和锁定依赖，执行 Hexo 构建，创建 <code>.nojekyll</code>，最后把 <code>public</code> 发布到公开 Pages 仓库。跨仓库凭据保存在源码仓库的 <code>PERSONAL_TOKEN</code> Secret 中，工作流和报告均不保存 Token 明文。</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">name:</span> <span class="string">Deploy</span> <span class="string">to</span> <span class="string">GitHub</span> <span class="string">Pages</span></span><br><span class="line"></span><br><span class="line"><span class="attr">on:</span></span><br><span class="line">  <span class="attr">push:</span></span><br><span class="line">    <span class="attr">branches:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">main</span></span><br><span class="line">  <span class="attr">workflow_dispatch:</span></span><br><span class="line"></span><br><span class="line"><span class="attr">jobs:</span></span><br><span class="line">  <span class="attr">deploy:</span></span><br><span class="line">    <span class="attr">runs-on:</span> <span class="string">ubuntu-latest</span></span><br><span class="line">    <span class="attr">steps:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">uses:</span> <span class="string">actions/checkout@v7.0.0</span></span><br><span class="line">        <span class="attr">with:</span></span><br><span class="line">          <span class="attr">submodules:</span> <span class="string">recursive</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">uses:</span> <span class="string">actions/setup-node@v6.4.0</span></span><br><span class="line">        <span class="attr">with:</span></span><br><span class="line">          <span class="attr">node-version:</span> <span class="string">&#x27;24&#x27;</span></span><br><span class="line">          <span class="attr">cache:</span> <span class="string">npm</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">run:</span> <span class="string">npm</span> <span class="string">ci</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">run:</span> <span class="string">npx</span> <span class="string">hexo</span> <span class="string">clean</span> <span class="string">&amp;&amp;</span> <span class="string">npx</span> <span class="string">hexo</span> <span class="string">generate</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">run:</span> <span class="string">touch</span> <span class="string">public/.nojekyll</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">uses:</span> <span class="string">peaceiris/actions-gh-pages@v4.1.0</span></span><br><span class="line">        <span class="attr">with:</span></span><br><span class="line">          <span class="attr">personal_token:</span> <span class="string">$&#123;&#123;</span> <span class="string">secrets.PERSONAL_TOKEN</span> <span class="string">&#125;&#125;</span></span><br><span class="line">          <span class="attr">external_repository:</span> <span class="string">mar1433223/mar1433223.github.io</span></span><br><span class="line">          <span class="attr">publish_branch:</span> <span class="string">main</span></span><br><span class="line">          <span class="attr">publish_dir:</span> <span class="string">./public</span></span><br></pre></td></tr></table></figure>
+
+<p>首次推送提交 <code>d6ba22f</code> 后，Actions 运行 <code>29190751212</code> 的检出、Node.js 配置、依赖安装、Hexo 生成和跨仓库部署步骤全部成功，总耗时约 29 秒。</p>
+<p><img src="/images/experiment8/github-actions-success.png" alt="GitHub Actions自动部署成功"></p>
+<p><em>图8-3：私有源码仓库首次 GitHub Actions 自动部署运行成功</em></p>
+<p>部署仓库随后由 <code>github-actions[bot]</code> 生成提交 <code>697360d8</code>。GitHub Pages API 状态为 <code>built</code>，首页和完整实验报告页均返回 HTTP 200。</p>
+<p><img src="/images/experiment8/github-pages-actions-result.png" alt="GitHub Actions部署后的Pages站点"></p>
+<p><em>图8-4：自动部署完成后访问软件开发工具实践网站</em></p>
+<h4 id="尚未完成的部署计划"><a href="#尚未完成的部署计划" class="headerlink" title="尚未完成的部署计划"></a>尚未完成的部署计划</h4><h5 id="步骤四：准备-Nginx-站点目录"><a href="#步骤四：准备-Nginx-站点目录" class="headerlink" title="步骤四：准备 Nginx 站点目录"></a>步骤四：准备 Nginx 站点目录</h5><p>【待完成实际操作】在 CentOS 安装 Nginx，创建 <code>/var/www/blog</code>，再设置适合静态站点的所有者与读取权限。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> dnf install -y nginx</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">mkdir</span> -p /var/www/blog</span><br></pre></td></tr></table></figure>
 
-<h5 id="步骤四：同步-public-到-CentOS"><a href="#步骤四：同步-public-到-CentOS" class="headerlink" title="步骤四：同步 public 到 CentOS"></a>步骤四：同步 public 到 CentOS</h5><p>【待完成实际操作】从 Windows 或 Linux 构建端把 <code>public</code> 同步到服务器。正式执行前应确认目标目录，避免尾随斜杠错误造成多一层目录。</p>
+<h5 id="步骤五：同步-public-到-CentOS"><a href="#步骤五：同步-public-到-CentOS" class="headerlink" title="步骤五：同步 public 到 CentOS"></a>步骤五：同步 public 到 CentOS</h5><p>【待完成实际操作】从 Windows 或 Linux 构建端把 <code>public</code> 同步到服务器。正式执行前应确认目标目录，避免尾随斜杠错误造成多一层目录。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">rsync -av --delete public/ mar@192.168.174.101:/var/www/blog/</span><br></pre></td></tr></table></figure>
 
 <p>也可先用 SCP 完成一次性上传，但重复发布时 rsync 更节省传输量。</p>
-<h5 id="步骤五：配置并启动-Nginx"><a href="#步骤五：配置并启动-Nginx" class="headerlink" title="步骤五：配置并启动 Nginx"></a>步骤五：配置并启动 Nginx</h5><figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">server</span> &#123;</span><br><span class="line">    <span class="attribute">listen</span> <span class="number">80</span>;</span><br><span class="line">    <span class="attribute">server_name</span> _;</span><br><span class="line">    <span class="attribute">root</span> /var/www/blog;</span><br><span class="line">    <span class="attribute">index</span> index.html;</span><br><span class="line"></span><br><span class="line">    <span class="section">location</span> / &#123;</span><br><span class="line">        <span class="attribute">try_files</span> <span class="variable">$uri</span> <span class="variable">$uri</span>/ =<span class="number">404</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h5 id="步骤六：配置并启动-Nginx"><a href="#步骤六：配置并启动-Nginx" class="headerlink" title="步骤六：配置并启动 Nginx"></a>步骤六：配置并启动 Nginx</h5><figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">server</span> &#123;</span><br><span class="line">    <span class="attribute">listen</span> <span class="number">80</span>;</span><br><span class="line">    <span class="attribute">server_name</span> _;</span><br><span class="line">    <span class="attribute">root</span> /var/www/blog;</span><br><span class="line">    <span class="attribute">index</span> index.html;</span><br><span class="line"></span><br><span class="line">    <span class="section">location</span> / &#123;</span><br><span class="line">        <span class="attribute">try_files</span> <span class="variable">$uri</span> <span class="variable">$uri</span>/ =<span class="number">404</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>【待完成实际操作】将配置保存到 CentOS 对应的 Nginx 配置目录，执行语法检查后再启动服务；当前没有证据证明以上配置已落盘。</p>
-<h5 id="步骤六：规划-GitHub-Actions"><a href="#步骤六：规划-GitHub-Actions" class="headerlink" title="步骤六：规划 GitHub Actions"></a>步骤六：规划 GitHub Actions</h5><p>【待完成实际操作】后续可由 Actions 安装 Node.js 依赖、运行 Hexo 生成并发布。若还要自动推送到自建 Nginx，需安全保存部署密钥和主机指纹，不能把私钥写入仓库。</p>
 <h4 id="待补充验证"><a href="#待补充验证" class="headerlink" title="待补充验证"></a>待补充验证</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">nginx -t</span><br><span class="line">systemctl status nginx --no-pager</span><br><span class="line"><span class="built_in">sudo</span> firewall-cmd --permanent --add-service=http</span><br><span class="line"><span class="built_in">sudo</span> firewall-cmd --reload</span><br><span class="line">curl -I http://127.0.0.1</span><br></pre></td></tr></table></figure>
 
 <p>【待补充命令输出：安装版本、nginx -t、服务状态、防火墙规则与 curl 响应】</p>
@@ -1251,10 +1259,10 @@
 </tr>
 <tr>
 <td>GitHub Actions</td>
-<td>GitHub 仓库</td>
-<td>自动构建</td>
-<td>未发现工作流证据</td>
-<td>未完成</td>
+<td>my-blog&#x2F;main</td>
+<td>GitHub Pages</td>
+<td>首次运行全部步骤成功，run 29190751212</td>
+<td>已完成</td>
 </tr>
 <tr>
 <td>rsync 部署</td>
@@ -1315,7 +1323,7 @@
 <td>自动化</td>
 <td>GitHub Actions</td>
 <td>提交后自动构建与发布</td>
-<td>后续升级方向</td>
+<td>已用于源码仓库到 Pages 仓库的持续部署</td>
 </tr>
 </tbody></table>
 <h3 id="6-出现的问题及解决方法-7"><a href="#6-出现的问题及解决方法-7" class="headerlink" title="6. 出现的问题及解决方法"></a>6. 出现的问题及解决方法</h3><table>
@@ -1500,7 +1508,7 @@
 <li><strong>阶段四：GitHub Actions 自动构建。</strong> 每次推送自动安装锁定依赖、构建并发布 Pages。</li>
 <li><strong>阶段五：自动部署到 Nginx 服务器。</strong> 在受控密钥、主机指纹、回滚和健康检查到位后增加服务器发布。</li>
 </ol>
-<h2 id="实验成果总结"><a href="#实验成果总结" class="headerlink" title="实验成果总结"></a>实验成果总结</h2><p>八个实验从局域网通信开始，逐步建立 Windows Web 开发环境和 Markdown 编辑方式，再以 Hexo、NexT、Git 与 GitHub Pages形成公开站点；随后用 VMware、CentOS、nmcli 构建 Linux 网络环境，完成用户权限、环境变量、SSH、SCP 和 rsync 实践。当前工具链已经覆盖“编写—生成—版本与发布—Linux 管理—远程传输”，尚缺的部分主要是可重复的双机环境、GitHub Actions 和 Nginx 服务器部署。</p>
+<h2 id="实验成果总结"><a href="#实验成果总结" class="headerlink" title="实验成果总结"></a>实验成果总结</h2><p>八个实验从局域网通信开始，逐步建立 Windows Web 开发环境和 Markdown 编辑方式，再以 Hexo、NexT、Git、GitHub Actions 与 GitHub Pages 形成自动发布站点；随后用 VMware、CentOS、nmcli 构建 Linux 网络环境，完成用户权限、环境变量、SSH、SCP 和 rsync 实践。当前工具链已经覆盖“编写—生成—持续部署—Linux 管理—远程传输”，尚缺的部分主要是可重复的双机环境和 Nginx 服务器部署。</p>
 <h2 id="当前完成情况"><a href="#当前完成情况" class="headerlink" title="当前完成情况"></a>当前完成情况</h2><table>
 <thead>
 <tr>
@@ -1555,8 +1563,8 @@
 <tr>
 <td>实验八：软件部署</td>
 <td>部分完成</td>
-<td>Hexo 构建、手动 Pages 部署与访问</td>
-<td>Actions、Nginx、rsync 发布、防火墙与浏览器验证</td>
+<td>Hexo 构建、手动部署、Actions 自动部署、Pages 状态与线上访问</td>
+<td>Nginx、服务器 rsync 发布、防火墙与内网浏览器验证</td>
 </tr>
 </tbody></table>
 <h2 id="待补充材料清单"><a href="#待补充材料清单" class="headerlink" title="待补充材料清单"></a>待补充材料清单</h2><ul>
@@ -1567,7 +1575,7 @@
 <li>实验六：无需补充敏感内容，尤其不要提交 <code>/etc/shadow</code> 内容、密码或私钥。</li>
 <li>实验七：重建双机后现场复现 <code>ssh-copy-id</code>、免密登录、SCP 和 rsync，并补充当前日期的新输出。</li>
 <li>实验八：亲自安装 Nginx、创建 <code>/var/www/blog</code>、同步 public、执行 <code>nginx -t</code>、查看服务状态、开放 HTTP、防火墙复核及从 Windows 浏览器访问。</li>
-<li>GitHub Actions：创建工作流前确认源码仓库策略和部署目标，完成后保存一次成功运行页面截图。</li>
+<li>GitHub Actions：自动构建与跨仓库发布已经完成，成功运行页面截图已加入实验八。</li>
 <li>所有待验证操作应保留原始命令输出；不要用手工编辑的文本或模拟截图代替。</li>
 </ul>
 
@@ -1614,7 +1622,7 @@
               <span class="post-meta-item-text">发表于</span>
               
 
-              <time title="创建时间：2026-07-12 15:39:53 / 修改时间：11:23:52" itemprop="dateCreated datePublished" datetime="2026-07-12T15:39:53+00:00">2026-07-12</time>
+              <time title="创建时间：2026-07-12 15:39:53 / 修改时间：11:35:24" itemprop="dateCreated datePublished" datetime="2026-07-12T15:39:53+00:00">2026-07-12</time>
             </span>
 
           
